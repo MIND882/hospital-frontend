@@ -1,0 +1,17 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Patient App",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main_patient.dart"
+        },
+        {
+            "name": "Doctor App",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main_doctor.dart"
+        }
+    ]
+}
