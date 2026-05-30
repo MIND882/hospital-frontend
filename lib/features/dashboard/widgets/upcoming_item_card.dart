@@ -55,7 +55,7 @@ class UpcomingItemCard extends StatelessWidget {
         color: const Color(0xFF152A45),
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
-          color: _typeColor.withOpacity(0.12),
+          color: _typeColor.withValues(alpha: 0.12),
           width: 1,
         ),
       ),
@@ -66,7 +66,7 @@ class UpcomingItemCard extends StatelessWidget {
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: _typeColor.withOpacity(0.12),
+              color: _typeColor.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(14),
             ),
             child: Center(

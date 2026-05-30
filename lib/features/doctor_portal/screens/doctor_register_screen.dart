@@ -322,7 +322,7 @@ class _DoctorRegisterScreenState extends State<DoctorRegisterScreen> {
                               ? [
                                   BoxShadow(
                                     color: const Color(0xFF6C63FF)
-                                        .withOpacity(0.35),
+                                        .withValues(alpha: 0.35),
                                     blurRadius: 16,
                                     offset: const Offset(0, 6),
                                   )
@@ -497,7 +497,7 @@ class _Step2 extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   decoration: BoxDecoration(
                     color: sel
-                        ? const Color(0xFF6C63FF).withOpacity(0.15)
+                        ? const Color(0xFF6C63FF).withValues(alpha: 0.15)
                         : const Color(0xFF152238),
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(

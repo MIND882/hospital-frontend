@@ -19,7 +19,7 @@ class DoctorCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: doctor.availableToday
-                ? const Color(0xFF00C6AE).withOpacity(0.3)
+                ? const Color(0xFF00C6AE).withValues(alpha: 0.3)
                 : Colors.transparent,
             width: 1,
           ),
@@ -80,7 +80,7 @@ class DoctorCard extends StatelessWidget {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 8, vertical: 3),
                               decoration: BoxDecoration(
-                                color: const Color(0xFF00C6AE).withOpacity(0.15),
+                                color: const Color(0xFF00C6AE).withValues(alpha: 0.15),
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: const Text(

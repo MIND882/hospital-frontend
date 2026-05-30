@@ -103,10 +103,10 @@ class _DashBody extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 12, vertical: 6),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFFAA00).withOpacity(0.12),
+                          color: const Color(0xFFFFAA00).withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(
-                              color: const Color(0xFFFFAA00).withOpacity(0.3)),
+                              color: const Color(0xFFFFAA00).withValues(alpha: 0.3)),
                         ),
                         child: const Text('Pending Verification',
                             style: TextStyle(
@@ -124,10 +124,10 @@ class _DashBody extends StatelessWidget {
                         width: 46,
                         height: 46,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFF6B6B).withOpacity(0.12),
+                          color: const Color(0xFFFF6B6B).withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(14),
                           border: Border.all(
-                            color: const Color(0xFFFF6B6B).withOpacity(0.25),
+                            color: const Color(0xFFFF6B6B).withValues(alpha: 0.25),
                           ),
                         ),
                         child: const Icon(
@@ -160,7 +160,7 @@ class _DashBody extends StatelessWidget {
                       borderRadius: BorderRadius.circular(22),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFF6C63FF).withOpacity(0.35),
+                          color: const Color(0xFF6C63FF).withValues(alpha: 0.35),
                           blurRadius: 24,
                           offset: const Offset(0, 10),
                         ),
@@ -202,7 +202,7 @@ class _DashBody extends StatelessWidget {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 16, vertical: 10),
                               decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.15),
+                                color: Colors.white.withValues(alpha: 0.15),
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: const Text('Withdraw',
@@ -459,7 +459,7 @@ class _StatCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: const Color(0xFF152238),
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: color.withOpacity(0.15)),
+          border: Border.all(color: color.withValues(alpha: 0.15)),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -533,7 +533,7 @@ class _TodayAptTile extends StatelessWidget {
           color: const Color(0xFF152238),
           borderRadius: BorderRadius.circular(16),
           border: appointment.isEmergency
-              ? Border.all(color: const Color(0xFFFF6B6B).withOpacity(0.4))
+              ? Border.all(color: const Color(0xFFFF6B6B).withValues(alpha: 0.4))
               : null,
         ),
         child: Row(
@@ -542,7 +542,7 @@ class _TodayAptTile extends StatelessWidget {
               width: 48,
               height: 48,
               decoration: BoxDecoration(
-                color: const Color(0xFF6C63FF).withOpacity(0.12),
+                color: const Color(0xFF6C63FF).withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(14),
               ),
               child: Center(
@@ -577,7 +577,7 @@ class _TodayAptTile extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 6, vertical: 2),
                           decoration: BoxDecoration(
-                              color: const Color(0xFFFF6B6B).withOpacity(0.12),
+                              color: const Color(0xFFFF6B6B).withValues(alpha: 0.12),
                               borderRadius: BorderRadius.circular(6)),
                           child: const Text('Emergency',
                               style: TextStyle(

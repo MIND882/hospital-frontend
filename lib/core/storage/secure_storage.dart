@@ -68,6 +68,12 @@ class SecureStorage {
     }
   }
 
+  Future<void> clearAll() async {
+    await clearTokens();
+    await clearUserId();
+    await clearDoctorSession();
+  }
+
   Future<bool> hasValidSession() async {
     final token = await getAccessToken();
     return token != null && token.isNotEmpty;

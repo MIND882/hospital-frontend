@@ -113,10 +113,10 @@ class _AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
                               padding: const EdgeInsets.symmetric(
                                   vertical: 12, horizontal: 20),
                               decoration: BoxDecoration(
-                                color: _statusColor(status).withOpacity(0.12),
+                                color: _statusColor(status).withValues(alpha: 0.12),
                                 borderRadius: BorderRadius.circular(14),
                                 border: Border.all(
-                                  color: _statusColor(status).withOpacity(0.3),
+                                  color: _statusColor(status).withValues(alpha: 0.3),
                                 ),
                               ),
                               child: Row(
@@ -235,12 +235,12 @@ class _AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
                                         height: 48,
                                         decoration: BoxDecoration(
                                           color: const Color(0xFF6C63FF)
-                                              .withOpacity(0.12),
+                                              .withValues(alpha: 0.12),
                                           borderRadius:
                                               BorderRadius.circular(14),
                                           border: Border.all(
                                             color: const Color(0xFF6C63FF)
-                                                .withOpacity(0.3),
+                                                .withValues(alpha: 0.3),
                                           ),
                                         ),
                                         child: const Center(
@@ -270,12 +270,12 @@ class _AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
                                         height: 48,
                                         decoration: BoxDecoration(
                                           color: const Color(0xFFFF6B6B)
-                                              .withOpacity(0.12),
+                                              .withValues(alpha: 0.12),
                                           borderRadius:
                                               BorderRadius.circular(14),
                                           border: Border.all(
                                             color: const Color(0xFFFF6B6B)
-                                                .withOpacity(0.3),
+                                                .withValues(alpha: 0.3),
                                           ),
                                         ),
                                         child: const Center(

@@ -205,7 +205,7 @@ class _DoctorTodayScreenState extends State<DoctorTodayScreen> {
                               horizontal: 12, vertical: 6),
                           decoration: BoxDecoration(
                               color:
-                                  const Color(0xFF6C63FF).withOpacity(0.12),
+                                  const Color(0xFF6C63FF).withValues(alpha: 0.12),
                               borderRadius: BorderRadius.circular(10)),
                           child: Text(
                               '${state.appointments.length} patients',
@@ -321,7 +321,7 @@ class _AptCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(18),
             border: apt.isEmergency
                 ? Border.all(
-                    color: const Color(0xFFFF6B6B).withOpacity(0.4))
+                    color: const Color(0xFFFF6B6B).withValues(alpha: 0.4))
                 : null,
           ),
           child: Column(
@@ -333,7 +333,7 @@ class _AptCard extends StatelessWidget {
                     width: 36,
                     height: 36,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF6C63FF).withOpacity(0.12),
+                      color: const Color(0xFF6C63FF).withValues(alpha: 0.12),
                       shape: BoxShape.circle,
                     ),
                     child: Center(
@@ -412,10 +412,10 @@ class _AptCard extends StatelessWidget {
                   width: double.infinity,
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF00C6AE).withOpacity(0.1),
+                    color: const Color(0xFF00C6AE).withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
-                        color: const Color(0xFF00C6AE).withOpacity(0.25)),
+                        color: const Color(0xFF00C6AE).withValues(alpha: 0.25)),
                   ),
                   child: const Center(
                     child: Text('Mark as Completed',

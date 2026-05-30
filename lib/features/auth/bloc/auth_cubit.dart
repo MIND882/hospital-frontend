@@ -104,12 +104,6 @@ class AuthCubit extends Cubit<AuthState> {
         (error) => emit(AuthError(error)),
         (data) async {
           // 🔍 DEBUG - RESPONSE DEKHO
-          print("=== VERIFY OTP RESPONSE ===");
-          print("Full data: $data");
-          print("access_token: ${data['access_token']}");
-          print("refresh_token: ${data['refresh_token']}");
-          print("user: ${data['user']}");
-          print("===========================");
 
           // Persist tokens
           await _secureStorage.saveTokens(
@@ -124,11 +118,7 @@ class AuthCubit extends Cubit<AuthState> {
             await _secureStorage.saveUserId(userId);
           }
 
-          // 🔍 DEBUG - SAVE HUA YA NAHI
-          final savedToken = await _secureStorage.getAccessToken();
-          print("=== TOKEN SAVED CHECK ===");
-          print("Saved token: $savedToken");
-          print("=========================");
+          
 
           final isProfileComplete = user['is_profile_complete'] ?? false;
 
@@ -142,9 +132,6 @@ class AuthCubit extends Cubit<AuthState> {
       );
     } catch (e) {
       // 🔍 DEBUG - EXCEPTION DEKHO
-      print("=== VERIFY OTP EXCEPTION ===");
-      print("Error: $e");
-      print("============================");
       emit(AuthError('OTP verification failed. Please try again.'));
     }
   }

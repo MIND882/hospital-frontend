@@ -33,10 +33,10 @@ class BookingConfirmationScreen extends StatelessWidget {
                       width: 100,
                       height: 100,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF00C6AE).withOpacity(0.12),
+                        color: const Color(0xFF00C6AE).withValues(alpha: 0.12),
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: const Color(0xFF00C6AE).withOpacity(0.3),
+                          color: const Color(0xFF00C6AE).withValues(alpha: 0.3),
                           width: 2,
                         ),
                       ),
@@ -247,10 +247,10 @@ class _NoteCard extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: const Color(0xFFFFAA00).withOpacity(0.08),
+          color: const Color(0xFFFFAA00).withValues(alpha: 0.08),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-            color: const Color(0xFFFFAA00).withOpacity(0.2),
+            color: const Color(0xFFFFAA00).withValues(alpha: 0.2),
           ),
         ),
         child: Column(

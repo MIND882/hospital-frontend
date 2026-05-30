@@ -16,18 +16,16 @@ class DashboardRepository {
 Future<Either<String, Map<String, dynamic>>> getDashboard() async {
   try {
     final token = await storage.getAccessToken();
-    print('🔑 TOKEN: $token');
+    if (token == null) return const Left('Unauthenticated.');
 
     final response = await _client
         .get(
           Uri.parse(ApiEndpoints.dashboard),
-          headers: _headers(token!),
+          headers: _headers(token),
         )
         .timeout(const Duration(seconds: 20));
 
     // ← YEH ADD KARO
-    print('📡 STATUS: ${response.statusCode}');
-    print('📡 BODY: ${response.body}');
 
     return _handle(response);
   } catch (e) {

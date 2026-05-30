@@ -17,7 +17,7 @@ class MyAppointmentsScreen extends StatefulWidget {
 class _MyAppointmentsScreenState extends State<MyAppointmentsScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabCtrl;
-  String? _cancellingId;
+  String? cancellingId;
   late int _userId;
 
   static const _tabs = ['Upcoming', 'All', 'Completed', 'Cancelled'];
@@ -94,7 +94,7 @@ class _MyAppointmentsScreenState extends State<MyAppointmentsScreen>
     );
 
     if (confirmed == true) {
-      setState(() => _cancellingId = appointmentId);
+      setState(() => cancellingId = appointmentId);
       if (mounted) {
         context.read<AppointmentCubit>().cancelAppointment(appointmentId);
       }
@@ -152,10 +152,10 @@ class _MyAppointmentsScreenState extends State<MyAppointmentsScreen>
                       width: 44,
                       height: 44,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF00C6AE).withOpacity(0.15),
+                        color: const Color(0xFF00C6AE).withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
-                          color: const Color(0xFF00C6AE).withOpacity(0.3),
+                          color: const Color(0xFF00C6AE).withValues(alpha: 0.3),
                         ),
                       ),
                       child: const Icon(Icons.add_rounded,
@@ -211,7 +211,7 @@ class _MyAppointmentsScreenState extends State<MyAppointmentsScreen>
               child: BlocConsumer<AppointmentCubit, AppointmentState>(
                 listener: (context, state) {
                   if (state is AppointmentCancelled) {
-                    setState(() => _cancellingId = null);
+                    setState(() => cancellingId = null);
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: const Text('Appointment cancelled',

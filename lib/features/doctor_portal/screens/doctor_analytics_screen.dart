@@ -10,24 +10,18 @@ class DoctorAnalyticsScreen extends StatefulWidget {
 }
 
 class _DoctorAnalyticsScreenState extends State<DoctorAnalyticsScreen> {
-  bool _isNavigating = false; // Prevent multiple navigations
+  bool _isNavigating = false;
 
   void _safeNavigateBack() {
     if (_isNavigating) return;
     _isNavigating = true;
-    
-    print('🟢 Attempting to go back...');
-    
-    // Try multiple methods in order
+
     if (Navigator.canPop(context)) {
-      print('🟢 Popping...');
       Navigator.pop(context);
     } else {
-      print('🔴 Cannot pop, using pushReplacement...');
       Navigator.pushReplacementNamed(context, RouteNames.doctorDashboard);
     }
-    
-    // Reset flag after navigation
+
     Future.delayed(const Duration(milliseconds: 500), () {
       _isNavigating = false;
     });
@@ -36,26 +30,22 @@ class _DoctorAnalyticsScreenState extends State<DoctorAnalyticsScreen> {
   void _forceDashboard() {
     if (_isNavigating) return;
     _isNavigating = true;
-    
-    print('🟢 Forcing navigation to dashboard...');
-    
-    // Clear entire stack and go to dashboard
+
     Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(builder: (context) => const DoctorDashboardScreen()),
-      (route) => false, // Remove all previous routes
+      (route) => false,
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    print('🔵 Analytics Screen BUILD - Can pop: ${Navigator.canPop(context)}');
-    print('🔵 Current route: ${ModalRoute.of(context)?.settings.name}');
-    
-    return WillPopScope(
-      onWillPop: () async {
-        _safeNavigateBack();
-        return false; // Prevent default pop behavior
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop) {
+          _safeNavigateBack();
+        }
       },
       child: Scaffold(
         backgroundColor: const Color(0xFF0A1628),
@@ -79,7 +69,11 @@ class _DoctorAnalyticsScreenState extends State<DoctorAnalyticsScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Text('📊', style: TextStyle(fontSize: 64)),
+              const Icon(
+                Icons.bar_chart_rounded,
+                size: 64,
+                color: Color(0xFF6C63FF),
+              ),
               const SizedBox(height: 20),
               const Text(
                 'Analytics Screen',
@@ -95,7 +89,8 @@ class _DoctorAnalyticsScreenState extends State<DoctorAnalyticsScreen> {
                 onPressed: _safeNavigateBack,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF6C63FF),
-                  padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
                 ),
                 child: const Text(
                   'BACK TO DASHBOARD',
@@ -107,7 +102,8 @@ class _DoctorAnalyticsScreenState extends State<DoctorAnalyticsScreen> {
                 onPressed: _forceDashboard,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFFFF6B6B),
-                  padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
                 ),
                 child: const Text(
                   'FORCE DASHBOARD',
@@ -121,4 +117,3 @@ class _DoctorAnalyticsScreenState extends State<DoctorAnalyticsScreen> {
     );
   }
 }
-

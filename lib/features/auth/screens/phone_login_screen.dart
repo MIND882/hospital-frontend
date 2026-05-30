@@ -258,7 +258,7 @@ class _PhoneLoginScreenState extends State<PhoneLoginScreen> {
                           boxShadow: _isValid
                               ? [
                                   BoxShadow(
-                                    color: const Color(0xFF00C6AE).withOpacity(0.35),
+                                    color: const Color(0xFF00C6AE).withValues(alpha: 0.35),
                                     blurRadius: 20,
                                     offset: const Offset(0, 8),
                                   ),

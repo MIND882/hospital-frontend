@@ -80,7 +80,7 @@ class _DoctorLoginScreenState extends State<DoctorLoginScreen> {
                       borderRadius: BorderRadius.circular(18),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFF6C63FF).withOpacity(0.4),
+                          color: const Color(0xFF6C63FF).withValues(alpha: 0.4),
                           blurRadius: 24,
                           offset: const Offset(0, 8),
                         ),
@@ -152,7 +152,7 @@ class _DoctorLoginScreenState extends State<DoctorLoginScreen> {
                               ? [
                                   BoxShadow(
                                     color: const Color(0xFF6C63FF)
-                                        .withOpacity(0.4),
+                                        .withValues(alpha: 0.4),
                                     blurRadius: 20,
                                     offset: const Offset(0, 8),
                                   )

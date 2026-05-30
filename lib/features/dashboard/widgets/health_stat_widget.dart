@@ -19,7 +19,7 @@ class HealthStatWidget extends StatelessWidget {
         color: const Color(0xFF152A45),
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
-          color: accentColor.withOpacity(0.15),
+          color: accentColor.withValues(alpha: 0.15),
           width: 1,
         ),
       ),
@@ -31,7 +31,7 @@ class HealthStatWidget extends StatelessWidget {
       width: 36,
       height: 36,
       decoration: BoxDecoration(
-        color: accentColor.withOpacity(0.15),
+        color: accentColor.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Center(

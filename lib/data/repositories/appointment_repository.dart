@@ -138,13 +138,12 @@ class AppointmentRepository {
       };
       if (status != null) params['status'] = status;
 
-      final uri = Uri.parse('${ApiEndpoints.appointments}/user/$userId')
-          .replace(queryParameters: params);
+        final uri = Uri.parse(ApiEndpoints.myAppointments)
+            .replace(queryParameters: params);
 
-      final response = await _client
-          .get(uri, headers: await _jsonHeaders(token: token))
-          .timeout(const Duration(seconds: 20));
-
+        final response = await _client
+            .get(uri, headers: await _jsonHeaders(token: token))
+            .timeout(const Duration(seconds: 20));
       return _handle(response);
     } catch (e) {
       return Left(_netError(e));

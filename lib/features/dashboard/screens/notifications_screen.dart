@@ -77,7 +77,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                             horizontal: 12, vertical: 8),
                         decoration: BoxDecoration(
                           color: _unreadOnly
-                              ? const Color(0xFF00C6AE).withOpacity(0.15)
+                              ? const Color(0xFF00C6AE).withValues(alpha: 0.15)
                               : const Color(0xFF1E3354),
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(
@@ -204,12 +204,12 @@ class _NotificationTile extends StatelessWidget {
         decoration: BoxDecoration(
           color: item.isRead
               ? const Color(0xFF152A45)
-              : _typeColor.withOpacity(0.08),
+              : _typeColor.withValues(alpha: 0.08),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: item.isRead
                 ? Colors.transparent
-                : _typeColor.withOpacity(0.25),
+                : _typeColor.withValues(alpha: 0.25),
             width: 1,
           ),
         ),
@@ -220,7 +220,7 @@ class _NotificationTile extends StatelessWidget {
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: _typeColor.withOpacity(0.12),
+                color: _typeColor.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Center(

@@ -143,7 +143,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         boxShadow: [
                           BoxShadow(
                             color:
-                                _pages[_currentPage].accent.withOpacity(0.35),
+                                _pages[_currentPage].accent.withValues(alpha: 0.35),
                             blurRadius: 20,
                             offset: const Offset(0, 8),
                           ),
@@ -226,10 +226,10 @@ class _OnboardPageView extends StatelessWidget {
             width: 140,
             height: 140,
             decoration: BoxDecoration(
-              color: page.accent.withOpacity(0.1),
+              color: page.accent.withValues(alpha: 0.1),
               shape: BoxShape.circle,
               border:
-                  Border.all(color: page.accent.withOpacity(0.2), width: 2),
+                  Border.all(color: page.accent.withValues(alpha: 0.2), width: 2),
             ),
             child: Center(
               child: Text(page.emoji, style: const TextStyle(fontSize: 64)),

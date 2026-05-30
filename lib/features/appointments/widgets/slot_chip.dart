@@ -33,7 +33,7 @@ class SlotChip extends StatelessWidget {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
-          color: isSelected ? color.withOpacity(0.2) : const Color(0xFF152A45),
+          color: isSelected ? color.withValues(alpha: 0.2) : const Color(0xFF152A45),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: isSelected ? color : const Color(0xFF2D4D6E),

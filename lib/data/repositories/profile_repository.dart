@@ -1,4 +1,4 @@
-import '../../datasources/remote/profile_remote_datasource.dart';
+import '../datasources/remote/profile_remote_datasource.dart';
 import '../../../features/profile/bloc/profile_cubit.dart';
 
 class ProfileRepository {

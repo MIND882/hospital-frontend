@@ -182,7 +182,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                               padding: const EdgeInsets.symmetric(vertical: 14),
                               decoration: BoxDecoration(
                                 color: selected
-                                    ? const Color(0xFF00C6AE).withOpacity(0.15)
+                                    ? const Color(0xFF00C6AE).withValues(alpha: 0.15)
                                     : const Color(0xFF1E3354),
                                 borderRadius: BorderRadius.circular(12),
                                 border: Border.all(
@@ -237,7 +237,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                                 horizontal: 16, vertical: 10),
                             decoration: BoxDecoration(
                               color: selected
-                                  ? const Color(0xFFFF6B6B).withOpacity(0.15)
+                                  ? const Color(0xFFFF6B6B).withValues(alpha: 0.15)
                                   : const Color(0xFF1E3354),
                               borderRadius: BorderRadius.circular(10),
                               border: Border.all(
@@ -291,7 +291,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                             boxShadow: _isValid
                                 ? [
                                     BoxShadow(
-                                      color: const Color(0xFF00C6AE).withOpacity(0.35),
+                                      color: const Color(0xFF00C6AE).withValues(alpha: 0.35),
                                       blurRadius: 20,
                                       offset: const Offset(0, 8),
                                     ),
@@ -453,7 +453,7 @@ class _ProgressDot extends StatelessWidget {
           color: done
               ? const Color(0xFF00C6AE)
               : active
-                  ? const Color(0xFF00C6AE).withOpacity(0.4)
+                  ? const Color(0xFF00C6AE).withValues(alpha: 0.4)
                   : const Color(0xFF1E3354),
           border: Border.all(
             color: active ? const Color(0xFF00C6AE) : const Color(0xFF1E3354),
@@ -468,7 +468,7 @@ class _ProgressLine extends StatelessWidget {
   Widget build(BuildContext context) => Expanded(
         child: Container(
           height: 2,
-          color: const Color(0xFF00C6AE).withOpacity(0.3),
+          color: const Color(0xFF00C6AE).withValues(alpha: 0.3),
         ),
       );
 }

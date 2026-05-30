@@ -86,6 +86,7 @@ class _ProfileView extends StatelessWidget {
     );
     if (confirm == true && context.mounted) {
       await SecureStorage().clearAll();
+      if (!context.mounted) return;
       Navigator.pushNamedAndRemoveUntil(
           context, RouteNames.phoneLogin, (r) => false);
     }
@@ -222,7 +223,7 @@ class _ProfileView extends StatelessWidget {
                     ),
 
                   // ── Menu sections ────────────────────────────────────────
-                  SliverToBoxAdapter(
+                  const SliverToBoxAdapter(
                     child: _SectionLabel('Personal'),
                   ),
                   SliverToBoxAdapter(
@@ -259,7 +260,7 @@ class _ProfileView extends StatelessWidget {
                     ),
                   ),
 
-                  SliverToBoxAdapter(
+                  const SliverToBoxAdapter(
                     child: _SectionLabel('Health'),
                   ),
                   SliverToBoxAdapter(
@@ -305,7 +306,7 @@ class _ProfileView extends StatelessWidget {
                     ),
                   ),
 
-                  SliverToBoxAdapter(
+                  const SliverToBoxAdapter(
                     child: _SectionLabel('Settings'),
                   ),
                   SliverToBoxAdapter(
@@ -332,7 +333,7 @@ class _ProfileView extends StatelessWidget {
                     ),
                   ),
 
-                  SliverToBoxAdapter(
+                  const SliverToBoxAdapter(
                     child: _SectionLabel('Account'),
                   ),
                   SliverToBoxAdapter(
@@ -419,11 +420,11 @@ class _ProfileHeader extends StatelessWidget {
                 ),
               ),
               // Avatar
-              Container(
+               Container(
                 width: 80,
                 height: 80,
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
+                decoration: const BoxDecoration(
+                  gradient:  LinearGradient(
                     colors: [Color(0xFF00C6AE), Color(0xFF0097A7)],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
@@ -444,10 +445,10 @@ class _ProfileHeader extends StatelessWidget {
               ),
               // Action spinner overlay
               if (isActing)
-                Container(
+               Container(
                   width: 80,
                   height: 80,
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                     color: Colors.black38,
                     shape: BoxShape.circle,
                   ),
@@ -531,9 +532,9 @@ class _Chip extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
         decoration: BoxDecoration(
-          color: color.withOpacity(0.12),
+          color: color.withValues(alpha: 0.12),
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: color.withOpacity(0.3)),
+          border: Border.all(color: color.withValues(alpha: 0.3)),
         ),
         child: Text(
           label,
@@ -562,7 +563,7 @@ class _CompletionBar extends StatelessWidget {
         color: const Color(0xFF152A45),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFF00C6AE).withOpacity(0.15),
+          color: const Color(0xFF00C6AE).withValues(alpha: 0.15),
         ),
       ),
       child: Column(
@@ -632,9 +633,9 @@ class _DeletionBanner extends StatelessWidget {
         margin: const EdgeInsets.fromLTRB(20, 4, 20, 4),
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: const Color(0xFFFF4757).withOpacity(0.08),
+          color: const Color(0xFFFF4757).withValues(alpha: 0.08),
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: const Color(0xFFFF4757).withOpacity(0.3)),
+          border: Border.all(color: const Color(0xFFFF4757).withValues(alpha: 0.3)),
         ),
         child: Row(
           children: [
@@ -745,7 +746,7 @@ class _MenuItem extends StatelessWidget {
                   width: 40,
                   height: 40,
                   decoration: BoxDecoration(
-                    color: color.withOpacity(0.12),
+                    color: color.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Icon(icon, color: color, size: 20),
@@ -789,7 +790,7 @@ class _MenuItem extends StatelessWidget {
         if (showDivider)
           Divider(
             height: 1,
-            color: const Color(0xFF0B1F3A).withOpacity(0.5),
+            color: const Color(0xFF0B1F3A).withValues(alpha: 0.5),
             indent: 70,
           ),
       ],

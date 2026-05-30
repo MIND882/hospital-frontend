@@ -51,14 +51,14 @@ class _SplashScreenState extends State<SplashScreen>
     Future.delayed(const Duration(milliseconds: 2200), () async {
       if (!mounted) return;
 
-      // Doctor session takes priority
       final hasDoctor = await SecureStorage().hasDoctorSession();
+      if (!mounted) return;
+
       if (hasDoctor) {
         Navigator.pushReplacementNamed(context, RouteNames.home);
         return;
       }
 
-      // Fall through to patient auth check
       context.read<AuthCubit>().checkAuthStatus();
     });
   }
@@ -100,7 +100,8 @@ class _SplashScreenState extends State<SplashScreen>
                           borderRadius: BorderRadius.circular(28),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFF00C6AE).withOpacity(0.4),
+                              color:
+                                  const Color(0xFF00C6AE).withValues(alpha: 0.4),
                               blurRadius: 40,
                               spreadRadius: 5,
                             ),

@@ -27,7 +27,7 @@ class CriticalAlertBanner extends StatelessWidget {
         boxShadow: [
           BoxShadow(
             color: (isHigh ? const Color(0xFFFF4757) : const Color(0xFFFFAA00))
-                .withOpacity(0.3),
+                .withValues(alpha: 0.3),
             blurRadius: 16,
             offset: const Offset(0, 6),
           ),
@@ -66,7 +66,7 @@ class CriticalAlertBanner extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.25),
+                color: Colors.white.withValues(alpha: 0.25),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(

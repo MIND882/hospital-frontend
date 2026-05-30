@@ -23,7 +23,7 @@ class QuickActionCard extends StatelessWidget {
       '/appointment/search': RouteNames.doctorSearch,
       '/pharmacy/search': RouteNames.medicineSearch,
       '/lab-tests/search': RouteNames.testSearch,
-      '/emergency': RouteNames.home, // TODO: route to emergency when built
+      '/emergency': RouteNames.home, // Fallback until emergency flow is added.
     };
 
     final named = routeMap[action.route];
@@ -42,7 +42,7 @@ class QuickActionCard extends StatelessWidget {
           color: const Color(0xFF152A45),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: color.withOpacity(0.2),
+            color: color.withValues(alpha: 0.2),
             width: 1,
           ),
         ),
@@ -54,7 +54,7 @@ class QuickActionCard extends StatelessWidget {
               width: 52,
               height: 52,
               decoration: BoxDecoration(
-                color: color.withOpacity(0.15),
+                color: color.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Center(

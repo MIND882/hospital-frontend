@@ -306,7 +306,7 @@ class _OtpScreenState extends State<OtpScreen> {
                           boxShadow: _isComplete
                               ? [
                                   BoxShadow(
-                                    color: const Color(0xFF00C6AE).withOpacity(0.35),
+                                    color: const Color(0xFF00C6AE).withValues(alpha: 0.35),
                                     blurRadius: 20,
                                     offset: const Offset(0, 8),
                                   ),
@@ -416,14 +416,14 @@ class _OtpDigitField extends StatelessWidget {
         duration: const Duration(milliseconds: 200),
         decoration: BoxDecoration(
           color: isFilled
-              ? const Color(0xFF00C6AE).withOpacity(0.15)
+              ? const Color(0xFF00C6AE).withValues(alpha: 0.15)
               : const Color(0xFF1E3354),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
             color: isFilled
                 ? const Color(0xFF00C6AE)
                 : focusNode.hasFocus
-                    ? const Color(0xFF00C6AE).withOpacity(0.5)
+                    ? const Color(0xFF00C6AE).withValues(alpha: 0.5)
                     : Colors.transparent,
             width: 1.5,
           ),

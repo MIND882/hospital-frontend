@@ -197,7 +197,7 @@ class _DoctorSearchScreenState extends State<DoctorSearchScreen> {
                                 horizontal: 10, vertical: 6),
                             decoration: BoxDecoration(
                               color: _sortBy == s
-                                  ? const Color(0xFF00C6AE).withOpacity(0.15)
+                                  ? const Color(0xFF00C6AE).withValues(alpha: 0.15)
                                   : const Color(0xFF1E3354),
                               borderRadius: BorderRadius.circular(8),
                               border: Border.all(
@@ -246,7 +246,7 @@ class _DoctorSearchScreenState extends State<DoctorSearchScreen> {
                           horizontal: 14, vertical: 10),
                       decoration: BoxDecoration(
                         color: selected
-                            ? const Color(0xFF00C6AE).withOpacity(0.15)
+                            ? const Color(0xFF00C6AE).withValues(alpha: 0.15)
                             : const Color(0xFF152A45),
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(
@@ -295,7 +295,7 @@ class _DoctorSearchScreenState extends State<DoctorSearchScreen> {
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFF00C6AE).withOpacity(0.35),
+                        color: const Color(0xFF00C6AE).withValues(alpha: 0.35),
                         blurRadius: 16,
                         offset: const Offset(0, 6),
                       ),
@@ -574,10 +574,10 @@ class _EmptyResults extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(
                     horizontal: 24, vertical: 12),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF00C6AE).withOpacity(0.15),
+                  color: const Color(0xFF00C6AE).withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                      color: const Color(0xFF00C6AE).withOpacity(0.3)),
+                      color: const Color(0xFF00C6AE).withValues(alpha: 0.3)),
                 ),
                 child: const Text(
                   'Reset Filters',

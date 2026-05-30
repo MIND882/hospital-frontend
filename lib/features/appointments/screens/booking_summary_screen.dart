@@ -22,7 +22,6 @@ class BookingSummaryScreen extends StatefulWidget {
 
 class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
   String _paymentMethod = 'pay_at_clinic'; // 'advance' | 'pay_at_clinic'
-  final String _reason = '';
   final _reasonCtrl = TextEditingController();
   final List<String> _selectedSymptoms = [];
 
@@ -70,7 +69,7 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
             arguments: {'result': state.result},
           );
         } else if (state is PaymentRequired) {
-          // TODO: launch Razorpay here with state.result.paymentDetails
+          // Integrate payment gateway launch with state.result.paymentDetails.
           Navigator.pushReplacementNamed(
             context,
             RouteNames.payment,
@@ -233,7 +232,7 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
                                 decoration: BoxDecoration(
                                   color: sel
                                       ? const Color(0xFF6C63FF)
-                                          .withOpacity(0.15)
+                                          .withValues(alpha :0.15)
                                       : const Color(0xFF152A45),
                                   borderRadius:
                                       BorderRadius.circular(10),
@@ -345,7 +344,7 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
                         boxShadow: [
                           BoxShadow(
                             color:
-                                const Color(0xFF00C6AE).withOpacity(0.35),
+                                const Color(0xFF00C6AE).withValues(alpha :0.35),
                             blurRadius: 16,
                             offset: const Offset(0, 6),
                           ),
@@ -468,7 +467,7 @@ class _PaymentOption extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: selected
-                ? const Color(0xFF00C6AE).withOpacity(0.08)
+                ? const Color(0xFF00C6AE).withValues(alpha :0.08)
                 : const Color(0xFF152A45),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(

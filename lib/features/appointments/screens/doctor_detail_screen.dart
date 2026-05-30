@@ -33,7 +33,7 @@ class _DoctorDetailScreenState extends State<DoctorDetailScreen> {
     setState(() => _selectedSlot = null);
   }
 
-  Future<void> _pickDate() async {
+  Future<void> pickDate() async {
     final picked = await showDatePicker(
       context: context,
       initialDate: _selectedDate,
@@ -378,7 +378,7 @@ class _DoctorDetailScreenState extends State<DoctorDetailScreen> {
                               decoration: BoxDecoration(
                                 color: _timeFilter == t
                                     ? const Color(0xFF00C6AE)
-                                        .withOpacity(0.15)
+                                        .withValues(alpha: 0.15)
                                     : const Color(0xFF152A45),
                                 borderRadius: BorderRadius.circular(10),
                                 border: Border.all(
@@ -530,7 +530,7 @@ class _DoctorDetailScreenState extends State<DoctorDetailScreen> {
                                 ? [
                                     BoxShadow(
                                       color: const Color(0xFF00C6AE)
-                                          .withOpacity(0.35),
+                                          .withValues(alpha: 0.35),
                                       blurRadius: 16,
                                       offset: const Offset(0, 6),
                                     ),
@@ -574,7 +574,7 @@ class _StatPill extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
           decoration: BoxDecoration(
-            color: color.withOpacity(0.1),
+            color: color.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(12),
           ),
           child: Column(

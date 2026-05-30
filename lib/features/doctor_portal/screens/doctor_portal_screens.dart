@@ -37,10 +37,10 @@ class _DoctorScheduleScreenState extends State<DoctorScheduleScreen> {
                   padding: const EdgeInsets.symmetric(
                       horizontal: 12, vertical: 8),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF6C63FF).withOpacity(0.15),
+                    color: const Color(0xFF6C63FF).withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
-                        color: const Color(0xFF6C63FF).withOpacity(0.3)),
+                        color: const Color(0xFF6C63FF).withValues(alpha: 0.3)),
                   ),
                   child: const Text('+ Add Slots',
                       style: TextStyle(
@@ -376,9 +376,9 @@ class _SlotPill extends StatelessWidget {
         padding:
             const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
-            color: _color.withOpacity(0.12),
+            color: _color.withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: _color.withOpacity(0.3))),
+            border: Border.all(color: _color.withValues(alpha: 0.3))),
         child: Text(
           slot.time.split(' - ').first,
           style: TextStyle(
@@ -401,7 +401,7 @@ class _StatPill extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         decoration: BoxDecoration(
-            color: color.withOpacity(0.1),
+            color: color.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(8)),
         child: Text(text,
             style: TextStyle(
@@ -539,7 +539,7 @@ class _DoctorUpcomingScreenState extends State<DoctorUpcomingScreen> {
                                       height: 40,
                                       decoration: BoxDecoration(
                                           color: const Color(0xFF6C63FF)
-                                              .withOpacity(0.12),
+                                              .withValues(alpha: 0.12),
                                           borderRadius:
                                               BorderRadius.circular(12)),
                                       child: Center(
@@ -684,11 +684,11 @@ class _DoctorLeaveScreenState extends State<DoctorLeaveScreen> {
                       Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFF6B6B).withOpacity(0.08),
+                          color: const Color(0xFFFF6B6B).withValues(alpha: 0.08),
                           borderRadius: BorderRadius.circular(14),
                           border: Border.all(
                               color:
-                                  const Color(0xFFFF6B6B).withOpacity(0.25)),
+                                  const Color(0xFFFF6B6B).withValues(alpha: 0.25)),
                         ),
                         child: const Row(children: [
                           Text('⚠️',
@@ -980,7 +980,7 @@ class _AnalyticCard extends StatelessWidget {
         decoration: BoxDecoration(
             color: const Color(0xFF152238),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: color.withOpacity(0.15))),
+            border: Border.all(color: color.withValues(alpha: 0.15))),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1177,7 +1177,7 @@ class _DoctorWalletScreenState extends State<DoctorWalletScreen> {
                                 boxShadow: [
                                   BoxShadow(
                                       color: const Color(0xFF6C63FF)
-                                          .withOpacity(0.35),
+                                          .withValues(alpha: 0.35),
                                       blurRadius: 24,
                                       offset: const Offset(0, 10))
                                 ],
@@ -1226,7 +1226,7 @@ class _DoctorWalletScreenState extends State<DoctorWalletScreen> {
                                             horizontal: 20, vertical: 12),
                                         decoration: BoxDecoration(
                                             color: Colors.white
-                                                .withOpacity(0.15),
+                                                .withValues(alpha: 0.15),
                                             borderRadius:
                                                 BorderRadius.circular(12)),
                                         child: const Text(
@@ -1325,7 +1325,7 @@ class _TxTile extends StatelessWidget {
               color: (tx.type == 'credit'
                       ? const Color(0xFF00C6AE)
                       : const Color(0xFFFF6B6B))
-                  .withOpacity(0.12),
+                  .withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Center(
@@ -1485,7 +1485,7 @@ class _DateBox extends StatelessWidget {
         decoration: BoxDecoration(
             color: const Color(0xFF152238),
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: const Color(0xFF6C63FF).withOpacity(0.3))),
+            border: Border.all(color: const Color(0xFF6C63FF).withValues(alpha: 0.3))),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(label,
               style: const TextStyle(

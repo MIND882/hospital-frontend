@@ -118,7 +118,9 @@ class _HomeScreenState extends State<HomeScreen>
                 data: state.data,
                 fadeAnim: _fadeAnim,
                 greeting: _greeting(),
-                firstName: _firstName(state.data.user['name']?.toString()),
+                firstName: _firstName(
+                (state.data.user['name'] ?? state.data.user['full_name'])?.toString()
+          ),
                 statColors: _statColors,
                 onRefresh: _onRefresh,
                 onViewAppointments: _navigateToAppointments,
@@ -526,7 +528,7 @@ class _EmptyUpcoming extends StatelessWidget {
         color: const Color(0xFF152A45),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: const Color(0xFF00C6AE).withOpacity(0.1),
+          color: const Color(0xFF00C6AE).withValues(alpha: 0.1),
         ),
       ),
       child: Column(
@@ -559,10 +561,10 @@ class _EmptyUpcoming extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
               decoration: BoxDecoration(
-                color: const Color(0xFF00C6AE).withOpacity(0.15),
+                color: const Color(0xFF00C6AE).withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: const Color(0xFF00C6AE).withOpacity(0.3),
+                  color: const Color(0xFF00C6AE).withValues(alpha: 0.3),
                 ),
               ),
               child: const Text(
